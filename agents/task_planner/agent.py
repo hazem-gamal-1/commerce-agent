@@ -16,7 +16,7 @@ class TaskPlanner:
         )
         self._agent = create_agent(self._model, system_prompt=config.system_prompt,response_format=ToolStrategy(TaskplannerResponse))
 
-    def plan(self, request):
+    def plan(self, request:str):
         response = self._agent.invoke(
             {"messages": {"role": "user", "content": request}}
         )
