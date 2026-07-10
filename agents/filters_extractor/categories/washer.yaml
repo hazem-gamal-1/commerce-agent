@@ -1,0 +1,48 @@
+category: washer
+
+filters:
+
+  brand:
+    type: string
+    api_field: Brand
+    description: Washer brand
+
+  loading_type:
+    type: string
+    api_field: Loading Type
+    description: Loading mechanism (Front loading, Top loading)
+
+  model:
+    type: string
+    api_field: Model
+    description: Washer model number
+
+  max_price:
+    type: number
+    api_field: Price
+    description: Maximum budget in EGP
+
+  color:
+    type: string
+    api_field: Color
+    description: Washer color
+
+  type:
+    type: string
+    api_field: Type
+    description: Washer category (Washer Only, Washer & Dryer)
+
+  washer_capacity:
+    type: string
+    api_field: Washer_Capacity
+    description: Washing capacity in KG
+
+  dryer_capacity:
+    type: string
+    api_field: Dryer_Capacity
+    description: Drying capacity in KG
+
+  dimensions:
+    type: string
+    api_field: Dimensions (H*D*W)mm
+    description: Product dimensions
