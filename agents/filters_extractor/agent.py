@@ -6,16 +6,19 @@ from langchain.agents.structured_output import ToolStrategy
 import os
 import yaml
 from pathlib import Path
+from dotenv import load_dotenv
+load_dotenv()
+
 
 class FiltersExtractor:
     def __init__(self, config: FiltersExtractorConfig):
-        self._model = ChatOpenAI(
-            model=config.model,
+        self._model =  ChatOpenAI(
+            model=config["model"],
             api_key=os.getenv("GITHUB_TOKEN"),
             base_url="https://models.inference.ai.azure.com",
-            temperature=config.temperature,
+            temperature=config["temperature"],
         )
-        self._agent = create_agent(self._model, system_prompt=config.system_prompt,response_format=ToolStrategy(ProductsFilters))
+        self._agent = create_agent(self._model, system_prompt=config["system_prompt"],response_format=ToolStrategy(ProductsFilters))
 
     def extract_filters(self, categories,user_message):
         full_prompt=f"user message : {user_message} "
