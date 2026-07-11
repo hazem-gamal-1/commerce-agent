@@ -13,16 +13,22 @@ class MessagePayload(BaseModel):
     message: str
 
 
-task_planner_config = yaml.safe_load(
-    Path("agents\\task_planner\\task_planner.yaml").read_text(encoding="utf-8")
-)
-task_planner = TaskPlanner(config=task_planner_config)
+BASE_DIR = Path(__file__).resolve().parent.parent
 
-product_discovery_config = yaml.safe_load(
-    Path("agents\product_discovery\product_discovery.yaml").read_text(
+task_planner_config = yaml.safe_load(
+    Path(BASE_DIR, "agents", "task_planner", "task_planner.yaml").read_text(
         encoding="utf-8"
     )
 )
+task_planner = TaskPlanner(config=task_planner_config)
+
+
+product_discovery_config = yaml.safe_load(
+    Path(BASE_DIR, "agents", "product_discovery", "product_discovery.yaml").read_text(
+        encoding="utf-8"
+    )
+)
+
 product_discovery = ProductDiscovery(config=product_discovery_config)
 
 
