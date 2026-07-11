@@ -1,12 +1,23 @@
 from agents.task_planner.agent import TaskPlanner
 from agents.product_discovery.agent import ProductDiscovery
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
 from pydantic import BaseModel
 import yaml
 from pathlib import Path
 
 app = FastAPI()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://task-planner-ui-rho.vercel.app",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 class MessagePayload(BaseModel):
     user_id: str
