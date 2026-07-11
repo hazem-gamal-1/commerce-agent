@@ -5,7 +5,7 @@ from typing import Any
 class Product(BaseModel):
     category: str
     filters: dict[str, Any]
-    missing_required_filters: list[str]
+    missing_filters: list[str]
 
 
 class ProductsFilters(BaseModel):

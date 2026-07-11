@@ -1,28 +1,7 @@
 category: tv
-
 filters:
-
-  brand:
-    type: string
-    api_field: Brand
-    description: TV brand (LG, Samsung, Sony, etc.)
-
-  panel_type:
-    type: string
-    api_field: Panel Type
-    description: Display technology (OLED, QLED, LED, NanoCell)
-
-  screen_size:
-    type: integer
-    api_field: Screen Size (inch)
-    description: Screen size in inches
-
-  model:
-    type: string
-    api_field: Model
-    description: TV model number
-
-  max_price:
-    type: number
-    api_field: Price
-    description: Maximum budget in EGP
+  - brand
+  - panel_type
+  - screen_size
+  - model
+  - max_price

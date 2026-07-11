@@ -1,63 +1,14 @@
 category: refrigerator
-
 filters:
-
-  brand:
-    type: string
-    api_field: Brand
-    description: Refrigerator brand
-
-  product_type:
-    type: string
-    api_field: Product Type
-    description: Refrigerator category (Multi Door, Side by Side, Bottom Mount)
-
-  product_name:
-    type: string
-    api_field: Product Name
-    description: Product series or name
-
-  model:
-    type: string
-    api_field: Model
-    description: Refrigerator model number
-
-  max_price:
-    type: number
-    api_field: Price
-    description: Maximum budget in EGP
-
-  origin:
-    type: string
-    api_field: Origin
-    description: Manufacturing origin
-
-  net_liter:
-    type: integer
-    api_field: Net Liter
-    description: Refrigerator capacity in liters
-
-  cubic_feet:
-    type: number
-    api_field: Cubic Feet
-    description: Refrigerator capacity in cubic feet
-
-  main_external_feature:
-    type: string
-    api_field: Main External Feature
-    description: External features
-
-  main_internal_feature:
-    type: string
-    api_field: Main Internal Feature
-    description: Internal features
-
-  color:
-    type: string
-    api_field: Color
-    description: Refrigerator color
-
-  dimensions:
-    type: string
-    api_field: Dimensions (WxDXH) mm
-    description: Product dimensions
+  - brand
+  - product_type
+  - product_name
+  - model
+  - max_price
+  - origin
+  - net_liter
+  - cubic_feet
+  - main_external_feature
+  - main_internal_feature
+  - color
+  - dimensions

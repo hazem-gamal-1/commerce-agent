@@ -8,6 +8,7 @@ import yaml
 from pathlib import Path
 from dotenv import load_dotenv
 load_dotenv()
+CURRENT_DIR = Path(__file__).resolve().parent
 
 
 class FiltersExtractor:
@@ -23,9 +24,9 @@ class FiltersExtractor:
     def extract_filters(self, categories,user_message):
         full_prompt=f"user message : {user_message} "
         for category in categories:
-            file_content = yaml.safe_load(Path(f"categories\{category}.yaml").read_text(encoding="utf-8"))
-            full_prompt+=f" category:{file_content["category"]} - filters: {file_content["filters"]}"
-            
+            category_file_path = CURRENT_DIR / "categories" / f"{category}.yaml"
+            file_content = yaml.safe_load(Path(category_file_path).read_text(encoding="utf-8"))
+            full_prompt+=f" category:{file_content["category"]} -   available filters: {file_content["filters"]}"
         response = self._agent.invoke(
                 {"messages": {"role": "user", "content": full_prompt}}
             )

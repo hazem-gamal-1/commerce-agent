@@ -18,8 +18,8 @@ class CategoryDetector:
         )
         self._agent = create_agent(self._model, system_prompt=config["system_prompt"],response_format=ToolStrategy(CategoryDetectorResponse))
 
-    def detect_categories(self, request):
+    def detect_categories(self, request:str):
         response = self._agent.invoke(
             {"messages": {"role": "user", "content": request}}
         )
-        return response["structured_response"]
+        return response["structured_response"].categories

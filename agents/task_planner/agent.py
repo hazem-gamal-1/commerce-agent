@@ -21,4 +21,4 @@ class TaskPlanner:
         response = self._agent.invoke(
             {"messages": {"role": "user", "content": request}}
         )
-        return response["structured_response"]
+        return response["structured_response"].Tasks
