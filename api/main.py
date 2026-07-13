@@ -37,7 +37,7 @@ class RecommendPayload(BaseModel):
     user_id: str
     message: str
     store_slug: str
-    products: list[ProductFilterInput]  # completed filters, missing ones now filled in
+    products: list[ProductFilterInput]
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -66,7 +66,7 @@ def chat_reply(request: MessagePayload):
 
         categories = category_detector.detect_categories(task.task)
         products_filters = filters_extractor.extract_filters(categories, task.task, request.store_slug)
-        products = products_filters.products  # list[Product]
+        products = products_filters.products  # list[Product] — category, filters, missing_filters
 
         needs_clarification = [p for p in products if p.missing_filters]
         questions = missing_filters_asker.ask(task.task, needs_clarification) if needs_clarification else []
@@ -74,6 +74,12 @@ def chat_reply(request: MessagePayload):
         result = {"task_details": task}
         result["result"] = "needs_clarification"
         result["questions"] = questions
+        # NEW: return what was already extracted, so the backend can merge
+        # it with the user's answers before calling /recommend
+        result["products"] = [
+            {"category": p.category, "filters": p.filters, "missing_filters": p.missing_filters}
+            for p in products
+        ]
 
         response.update({id: result})
 
